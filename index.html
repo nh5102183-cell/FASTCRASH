@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FASTCRASH</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#09090d;color:white;font-family:Arial}
+header{padding:25px;background:#17171f;border-bottom:2px solid #ff303b}
+h1{color:#ff303b;letter-spacing:3px}
+main{padding:20px}
+.card{background:#191920;padding:20px;border-radius:15px;margin:15px 0;border:1px solid #383038}
+button{background:#ff303b;color:white;border:0;padding:13px;border-radius:9px;width:100%;font-weight:bold}
+input{padding:13px;width:100%;margin:8px 0;background:#222;color:white;border:1px solid #ff303b;border-radius:8px}
+.price{color:#ff303b;font-size:20px;font-weight:bold}
+nav{display:flex;gap:7px}
+nav button{flex:1}
+small{color:#aaa}
+</style>
+</head>
+<body>
+<header>
+<h1>FASTCRASH</h1>
+<small>RED FUTURISTIC EDITION</small>
+</header>
+<main>
+<div class="card">
+<h2>CONTROL CENTER</h2>
+<p>Welcome to FASTCRASH</p>
+<p>Account: <b id="account">Guest</b></p>
+<p>Token: <b id="token">0</b></p>
+<p>Plan: <b id="plan">None</b></p>
+</div>
+
+<div class="card">
+<h3>LOGIN / REGISTER</h3>
+<input id="username" placeholder="Username">
+<button onclick="login()">LOGIN</button>
+</div>
+
+<div class="card">
+<h3>TOKEN STORE</h3>
+<div id="store"></div>
+</div>
+
+<div class="card">
+<h3>TRANSACTION HISTORY</h3>
+<div id="history">No transactions</div>
+</div>
+
+<div class="card">
+<h3>DEVELOPER</h3>
+<p>Developer FASTCRASH</p>
+<small>Support & Account Management</small>
+</div>
+</main>
+<script>
+let user=localStorage.getItem("fc_user")||"Guest";
+let token=Number(localStorage.getItem("fc_token")||0);
+let plan=localStorage.getItem("fc_plan")||"None";
+let history=JSON.parse(localStorage.getItem("fc_history")||"[]");
+
+function update(){
+account.innerText=user;
+document.getElementById("token").innerText=token;
+document.getElementById("plan").innerText=plan;
+document.getElementById("history").innerHTML=history.map(x=>"<p>"+x+"</p>").join("")||"No transactions";
+}
+function login(){
+let name=document.getElementById("username").value.trim();
+if(!name)return alert("Enter username");
+user=name;localStorage.setItem("fc_user",user);update();
+}
+let packages=[
+["1 Hari",2000],["2 Hari",4000],["3 Hari",6000],
+["4 Hari",8000],["5 Hari",10000],["6 Hari",12000],
+["7 Hari",10000],["1 Bulan",20000],
+["Permanen",40000],["Reseller",80000],["Owner",140000]
+];
+document.getElementById("store").innerHTML=packages.map((p,i)=>
+`<div class="card"><b>${p[0]}</b><p class="price">Rp${p[1].toLocaleString("id-ID")}</p><button onclick="buy(${i})">BUY</button></div>`
+).join("");
+function buy(i){
+if(user==="Guest")return alert("Login terlebih dahulu");
+let p=packages[i];
+history.unshift(p[0]+" - Rp"+p[1].toLocaleString("id-ID")+" - Pending");
+localStorage.setItem("fc_history",JSON.stringify(history));
+alert("Pesanan dibuat. Hubungi admin untuk verifikasi pembayaran.");
+update();
+}
+update();
+</script>
+</body>
+</html>
