@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "671631121979",
+    "project_id": "fastcrash-62214",
+    "storage_bucket": "fastcrash-62214.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:671631121979:android:15705c44294a789417861e",
+        "android_client_info": {
+          "package_name": "com.fastcrash.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAvleuMMRMUFWPSXeZWPrpjM_u1Fx-Ny2E"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
